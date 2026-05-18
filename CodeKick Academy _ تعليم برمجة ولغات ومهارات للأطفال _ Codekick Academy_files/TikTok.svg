@@ -1,0 +1,12 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- الإطار المربّع بحواف دائرية -->
+  <rect x="2" y="2" width="20" height="20" rx="5" stroke="#9AA5B1" stroke-width="1.5"></rect>
+
+  <!-- شكل لوجو التيك توك بخطوط -->
+  <path d="M13 7V12.2
+       C12.55 11.95 12.03 11.8 11.5 11.8
+       C10.12 11.8 9 12.92 9 14.3
+       C9 15.68 10.12 16.8 11.5 16.8
+       C12.88 16.8 14 15.68 14 14.3V10
+       C14.5 10.5 15.25 10.9 16 10.9" stroke="#9AA5B1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>

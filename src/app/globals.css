@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #121f3e;
+  --primary: #00833e;
+  --primary-hover: #007537;
+  --secondary: #264240;
+  --accent: #ffc94d;
+  --success: #3fcd82;
+  --info: #67a9ff;
+  --warning: #ffa200;
+  --danger: #f63c3c;
+  --gray-100: #fafcff;
+  --gray-200: #f0f4f9;
+  --gray-300: #e9edf3;
+  --gray-400: #cdd5e2;
+  --gray-500: #97a7bf;
+  --section-bg: #eaeee8;
+  
+  /* ─── Demi Redesign Tokens (Mapped to Dynamic Theme) ─── */
+  --demi-primary: var(--primary);
+  --demi-primary-soft: color-mix(in srgb, var(--primary) 10%, transparent);
+  --demi-secondary: var(--foreground);
+  --demi-bg: var(--gray-200);
+  --demi-sidebar-bg: var(--background);
+  --demi-card-bg: var(--background);
+  --demi-text-main: var(--foreground);
+  --demi-text-muted: var(--gray-500);
+  --demi-border: var(--gray-300);
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-success: var(--success);
+  --color-info: var(--info);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-gray-100: var(--gray-100);
+  --color-gray-200: var(--gray-200);
+  --color-gray-300: var(--gray-300);
+  --color-gray-400: var(--gray-400);
+  --color-gray-500: var(--gray-500);
+  --color-section-bg: var(--section-bg);
+
+  /* ─── Demi Tokens ─── */
+  --color-demi-primary: var(--demi-primary);
+  --color-demi-primary-soft: var(--demi-primary-soft);
+  --color-demi-secondary: var(--demi-secondary);
+  --color-demi-bg: var(--demi-bg);
+  --color-demi-sidebar-bg: var(--demi-sidebar-bg);
+  --color-demi-card-bg: var(--demi-card-bg);
+  --color-demi-text-main: var(--demi-text-main);
+  --color-demi-text-muted: var(--demi-text-muted);
+  --color-demi-border: var(--demi-border);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #ffffff;
+    --foreground: #121f3e;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: inherit;
+  font-size: var(--base-font-size, 16px);
+}
+
+/* ─── Animations ─── */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeScrollReverse {
+  0% {
+    transform: translateX(-50%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes testimonialsScroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes testimonialsScrollReverse {
+  0% {
+    transform: translateX(-50%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-tapes-forward {
+  animation: marqueeScroll 30s linear infinite;
+}
+
+.animate-tapes-reverse {
+  animation: marqueeScrollReverse 30s linear infinite;
+}
+
+.animate-testimonials-forward {
+  animation: testimonialsScroll 25s linear infinite;
+}
+
+.animate-testimonials-reverse {
+  animation: testimonialsScrollReverse 25s linear infinite;
+}
+
+/* ─── Flip Effect ─── */
+.btn-flip-effect {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn-flip-effect::before {
+  content: attr(data-text);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  background-color: var(--primary);
+  color: white;
+}
+
+.btn-flip-effect:hover::before {
+  top: 0;
+}
+
+.btn-flip-effect span {
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.btn-flip-effect:hover span {
+  transform: translateY(-150%);
+}
+
+/* ─── Custom Layout Utilities ─── */
+.rounded-24 {
+  border-radius: 24px;
+}
+
+.rounded-32 {
+  border-radius: 32px;
+}
+
+.backdrop-filter-blur-2 {
+  backdrop-filter: blur(8px);
+}
+
+.bg-white-10 {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.bg-gray-400-20 {
+  background-color: rgba(205, 213, 226, 0.2);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 900;
+}

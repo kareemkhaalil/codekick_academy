@@ -1,0 +1,236 @@
+# CodeKick Academy — LMS Platform Documentation
+
+## 🏗️ Tech Stack
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 16 (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS v4 |
+| Database | Supabase (PostgreSQL + RLS) |
+| Auth | Supabase Auth |
+| Live Streaming | LiveKit Cloud |
+| Storage | Supabase Storage |
+| Hosting | Vercel |
+
+---
+
+## 📁 Project Structure
+
+```
+src/
+├── app/
+│   ├── (public)/          # Public-facing pages
+│   │   ├── page.tsx       # Home page (animated tape, hero, sections)
+│   │   ├── courses/       # Courses listing + detail
+│   │   ├── packages/      # Pricing packages
+│   │   ├── programs/      # Programs showcase
+│   │   ├── branches/      # Branch locations
+│   │   ├── live/          # Live sessions listing + watch page
+│   │   ├── instructor/    # Instructor broadcast portal
+│   │   ├── dashboard/     # Student dashboard
+│   │   ├── login/         # Auth pages
+│   │   └── signup/
+│   ├── (admin)/admin/     # Admin dashboard
+│   │   ├── page.tsx       # Overview with stats
+│   │   ├── courses/       # Course management
+│   │   ├── enrollments/   # Enrollment management
+│   │   ├── users/         # User management
+│   │   ├── instructors/   # Instructor management
+│   │   ├── branches/      # Branch management
+│   │   ├── sessions/      # Zoom sessions management
+│   │   ├── live/          # LiveKit sessions management ← NEW
+│   │   ├── accounting/    # Financial accounting
+│   │   └── settings/
+│   │       ├── page.tsx          # General settings
+│   │       ├── landing-page/     # Home page CMS
+│   │       ├── modules/          # Module toggles ← NEW
+│   │       ├── certificates/     # Certificate designer
+│   │       ├── payments/         # Payment methods
+│   │       └── pages/            # CMS pages
+│   └── api/
+│       └── livekit/token/  # LiveKit JWT token generator ← NEW
+├── components/
+│   ├── ThemeProvider.tsx   # Global theme context
+│   ├── admin/AdminSidebar.tsx
+│   ├── PublicNavbar.tsx
+│   └── PublicFooter.tsx
+└── lib/
+    ├── api.ts              # Supabase API functions
+    ├── supabase/           # Client + Server clients
+    └── certificates_api.ts
+```
+
+---
+
+## 🗄️ Database Tables (11 + 4 Live)
+
+| Table | Purpose |
+|---|---|
+| `profiles` | Extended user profiles (role: student/instructor/admin) |
+| `platform_settings` | All site settings (colors, nav, modules, tape, etc.) |
+| `courses` | Course catalog |
+| `enrollments` | Student course enrollments |
+| `payment_methods` | Payment options |
+| `payment_transactions` | Payment records |
+| `certificates` | Issued certificates with dynamic serial numbers |
+| `pages` | CMS pages (about, faq, privacy, terms) |
+| `branches` | Physical branch locations |
+| `sessions` | Zoom/Meet session records |
+| `accounting_entries` | Income/expense accounting |
+| `live_sessions` | LiveKit broadcast sessions ← NEW |
+| `live_interactions` | Chat, raise-hand, reactions during live ← NEW |
+| `live_grades` | Points given by instructor during live ← NEW |
+| `live_attendance` | Student attendance tracking ← NEW |
+
+---
+
+## 🔴 Live Streaming Module (LiveKit)
+
+### Flow
+```
+Admin schedules session → Instructor opens /instructor/live/[id]
+→ LiveKit JWT token generated → Room created
+→ Students join /live/[id] → Real-time interaction via Supabase
+```
+
+### Features
+| Feature | Implementation |
+|---|---|
+| In-platform streaming | LiveKit WebRTC SDK |
+| Screen sharing | `localParticipant.setScreenShareEnabled()` |
+| Session recording | Browser `MediaRecorder API` → auto-download `.webm` |
+| Moving watermark | CSS + `setInterval` repositions every 8s |
+| Anti right-click/print | `contextmenu` + `keydown` event prevention |
+| Live chat | Supabase Realtime `postgres_changes` |
+| Raise hand | Supabase insert + Realtime subscription |
+| Give points | `live_grades` upsert by instructor |
+| Attendance tracking | `live_attendance` on token generation |
+
+### Environment Variables Required
+```env
+LIVEKIT_API_KEY=API8Nd9Mx9A9PDg
+LIVEKIT_API_SECRET=dhJZWjNixG2xT5M0Ohf8pSdNIN7OhEBnh6mP4hHHSkX
+NEXT_PUBLIC_LIVEKIT_URL=wss://codekick-p0w3b8zt.livekit.cloud
+```
+
+### LiveKit Limits (Free Tier)
+- **100 GB/month** data transfer (~100 hours of 720p streaming)
+- Unlimited participants
+- Unlimited concurrent rooms
+
+---
+
+## ⚙️ Module Toggle System
+
+From `/admin/settings/modules`, admin can enable/disable:
+- **Courses Module** — hides: `/courses`, `/learn`, instructors, certificates
+- **Packages Module** — hides: `/packages`, `/subscriptions`
+
+Settings stored in `platform_settings.module_courses_enabled` + `module_packages_enabled`.
+Available globally via [useTheme().moduleCoursesEnabled](file:///F:/codekick/lms-platform/src/components/ThemeProvider.tsx#154-155).
+
+---
+
+## 🌐 Public Pages
+
+| URL | Page |
+|---|---|
+| `/` | Home (animated tape, hero, sections CMS) |
+| `/courses` | Course catalog |
+| `/packages` | Pricing tiers (monthly/yearly toggle) |
+| `/programs` | Programs showcase (6 programs) |
+| `/branches` | Branch locations |
+| `/live` | Live sessions listing |
+| `/live/[id]` | Live watch (watermark + chat + raise hand) |
+| `/aboutus` | About |
+| `/contactus` | Contact with map |
+| `/faq` | FAQ |
+
+---
+
+## 🔐 Auth & Roles
+
+| Role | Access |
+|---|---|
+| `student` | Public pages + dashboard + live sessions |
+| `instructor` | + `/instructor/*` (upload episodes, broadcast live) |
+| `admin` | + `/admin/*` (full management) |
+
+Login: `/login` → redirects by role (admin→`/admin`, instructor→`/dashboard/instructor`, student→`/dashboard`)
+
+---
+
+## 🚀 Master Prompt (لاستخدامه في محادثة جديدة)
+
+```
+أنا عندي مشروع LMS Platform اسمه CodeKick Academy مبني بـ Next.js 16 + Supabase + TypeScript + Tailwind CSS v4.
+
+عاوزك تبني المنصة دي بالكامل من أول وجديد:
+
+**الـ Stack:**
+- Next.js 16 App Router + TypeScript
+- Tailwind CSS v4
+- Supabase (PostgreSQL + Auth + Realtime + RLS)
+- LiveKit Cloud (live streaming)
+
+**الـ Environment Variables:**
+```
+NEXT_PUBLIC_SUPABASE_URL=https://miouojksnqipdekynheo.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_gwoqi9Gc3yxCssHgaee32g_FPaNSGi2
+SUPABASE_SERVICE_ROLE_KEY=[service_role_key]
+LIVEKIT_API_KEY=API8Nd9Mx9A9PDg
+LIVEKIT_API_SECRET=dhJZWjNixG2xT5M0Ohf8pSdNIN7OhEBnh6mP4hHHSkX
+NEXT_PUBLIC_LIVEKIT_URL=wss://codekick-p0w3b8zt.livekit.cloud
+```
+
+**الصفحات العامة المطلوبة:**
+- `/` — Home مع animated tape + hero + sections
+- `/courses` — كتالوج الكورسات
+- `/packages` — باقات أسعار (monthly/yearly)
+- `/programs` — عرض البرامج
+- `/branches` — الفروع
+- `/live` — قائمة جلسات البث المباشر
+- `/live/[id]` — بوابة مشاهدة البث (watermark متحرك + anti-recording + chat + raise hand)
+
+**الأدمن Dashboard:**
+- `/admin` — overview مع stats
+- `/admin/courses` — إدارة الكورسات
+- `/admin/enrollments` — إدارة التسجيلات
+- `/admin/users` — إدارة المستخدمين
+- `/admin/branches` — إدارة الفروع
+- `/admin/live` — جدولة وإدارة البث المباشر
+- `/admin/accounting` — حسابات مالية
+- `/admin/settings` — إعدادات عامة
+- `/admin/settings/modules` — تفعيل/إيقاف موديول الكورسات والباقات
+
+**بوابة المحاضر:**
+- `/instructor/live/[id]` — بث مباشر مع: مشاركة الشاشة، تسجيل البث (MediaRecorder)، إدارة الأيدي المرفوعة، منح نقاط للطلاب
+
+**المميزات الأساسية:**
+1. LiveKit live streaming داخل الموقع (مش Zoom خارجي)
+2. Watermark ديناميكي متحرك بإيميل الطالب أثناء البث
+3. منع right-click + PrintScreen + copy أثناء البث
+4. Supabase Realtime للشات ورفع الإيد
+5. نظام نقاط: المحاضر يدي نقاط للطلاب المتفاعلين
+6. تسجيل البث محلياً (.webm) عند المحاضر
+7. Module toggles: تفعيل/إيقاف الكورسات والباقات من الأدمن
+8. ThemeProvider عالمي لكل الإعدادات
+
+**الـ DB Tables:**
+profiles, platform_settings, courses, enrollments, payment_methods, payment_transactions, certificates, pages, branches, sessions, accounting_entries, live_sessions, live_interactions, live_grades, live_attendance
+
+**Design:**
+- الألوان: Navy #121f3e + Green #00833e
+- RTL (عربي)
+- Dark mode في صفحات البث
+- Light mode في باقي الصفحات
+```
+
+---
+
+## 📋 SQL Migrations (بالترتيب)
+
+1. [migrations/FULL_DATABASE_EXPORT.sql](file:///F:/codekick/lms-platform/migrations/FULL_DATABASE_EXPORT.sql) — الـ schema الكامل (run first in new project)
+2. [migrations/add_module_toggles.sql](file:///F:/codekick/lms-platform/migrations/add_module_toggles.sql) — لو المشروع قديم
+3. [migrations/new_modules.sql](file:///F:/codekick/lms-platform/migrations/new_modules.sql) — branches, sessions, accounting
+4. [migrations/live_sessions.sql](file:///F:/codekick/lms-platform/migrations/live_sessions.sql) — live_sessions, live_interactions, live_grades, live_attendance
