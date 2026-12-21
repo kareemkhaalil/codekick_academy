@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CodeKick Academy (LMS platform)
 
-## Getting Started
+Website and learning platform for CodeKick Academy, an Arabic coding and languages academy for children: courses, enrollment, student accounts, and live sessions.
 
-First, run the development server:
+## Stack
+
+Next.js 16 (App Router) + TypeScript, Supabase for auth and data, LiveKit for live video sessions, Cloudinary for media, Tailwind CSS, Framer Motion.
+
+## Run it locally
+
+Requires Node.js 20+ and a Supabase project.
 
 ```bash
+git clone https://github.com/kareemkhaalil/codekick_academy.git
+cd codekick_academy
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The app needs its Supabase project URL and keys, plus LiveKit and Cloudinary credentials, in `.env.local`. The SQL files in the repo root are the schema and migration scripts for the Supabase database; run them in the Supabase SQL editor before starting the app.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Layout
 
-## Learn More
+| Path | What it is |
+| --- | --- |
+| `app/` | Next.js routes and pages |
+| `components/` | Shared UI |
+| `*.sql` | Supabase schema and migration scripts |
+| `CodeKick Academy ... .html` | Exported copy of the marketing page |
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Standard Next.js deploy on Vercel; set the same environment variables in the project settings.
